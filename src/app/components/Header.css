@@ -1,0 +1,405 @@
+/* ===== Header ===== */
+header {
+  background-color: #ffffff;
+  border-bottom: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 100%;
+  margin: 0 auto;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  position: relative;
+}
+
+body {
+  padding-top: 45px;
+  margin: 0;
+  font-family: 'Libertinus Serif Display', serif;
+}
+
+/* ===== Left - Hamburger + Social Icons ===== */
+.left-section {
+  display: flex;
+  align-items: center; /* vertical center */
+  gap: 10px; /* space between hamburger and social icons */
+}
+.hamburger-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #19268E;
+  cursor: pointer;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* reduced distance between social icons */
+  color: #19268E;
+  margin-left: 10px; /* space from hamburger */
+}
+
+.social-icons svg {
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.social-icons svg:hover {
+  color: #0056b3;
+}
+
+/* ===== Center - Logo + Brand ===== */
+.logo-brand-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.logo-brand-center .logo {
+  height: 40px;
+  width: 30px;
+  object-fit: contain;
+}
+
+.logo-brand-center .brand-name {
+  font-family: 'Libertinus Serif Display', serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: #19268E;
+  white-space: nowrap;
+  margin-left: 0px; /* reduced space between logo and name */
+}
+
+/* ===== Right Section (Search + Cart) ===== */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* desktop spacing */
+}
+
+/* === Desktop Search === */
+.aesthetic-search {
+  display: flex;
+  align-items: center;
+  border: 1px solid #19268E;
+  border-radius: 3px;
+  background-color: #fff;
+  width: 200px;
+  height: 19px;
+  overflow: hidden;
+}
+
+.aesthetic-search input {
+  flex: 1;
+  padding: 3px 5px 0px 5px;  /* top 3px, bottom 0 */
+  border: none;
+  outline: none;
+  font-size: 5px;            /* smaller font */
+  line-height: 1;             /* ensures text fits */
+  height: 13px;                /* explicit text height to fit inside 19px container */
+  color: #7a5f51;
+}
+
+
+.aesthetic-search input::placeholder {
+  color: rgba(111, 113, 131, 0.6);
+  font-size: 11px; 
+}
+
+/* Search & Cart Button Effects */
+.search-btn,
+.mobile-search-btn {
+  background: white;
+  color: #19268E;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.search-btn:acti
+ve,
+.mobile-search-btn:active {
+  transform: scale(1.2);
+}
+
+/* Cart Icon */
+.cart-icon svg {
+  width: 24px;
+  height: 16px;
+  cursor: pointer;
+  color: #19268E;
+  transition: color 0.2s ease;
+  margin:7px 0px 3px 0px;
+}
+
+.cart-icon svg:hover {
+  color: #0056b3;
+}
+
+/* ===== Mobile Search ===== */
+.mobile-search-btn svg {
+  color: #19268E;
+  width: 20px;
+  height: 20px;
+}
+
+.mobile-search-wrapper {
+  padding: 6px 12px;
+  background: #ffffff;
+  border-top: 1px solid #ddd;
+}
+
+.mobile-search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid #19268E;
+  border-radius: 7px;
+  background: #fff;
+  height: 32px;
+  width: 100%;
+}
+
+.mobile-search-bar input {
+  flex: 1;
+  padding: 0 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #19268E;
+}
+
+.mobile-search-bar input::placeholder {
+  color: rgba(25, 38, 142, 0.6);
+}
+
+.mobile-search-cancel {
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.mobile-search-cancel svg {
+  color: #19268E;
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-search-cancel:active {
+  transform: scale(1.2);
+}
+
+/* ===== Cart Drawer ===== */
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+  transition: right 0.3s ease-in-out;
+  z-index: 2001;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-drawer.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #F3B806;
+  color: #19268E;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.close-cart {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #19268E;
+}
+
+.cart-content {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Overlay */
+.cart-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 2000;
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 769px) {
+  .mobile-search-btn,
+  .mobile-search-wrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .aesthetic-search {
+    display: none;
+  }
+
+  /* Mobile Layout */
+  .social-icons {
+    display: none; /* hide social icons */
+  }
+
+  .right-section {
+    position: absolute;
+    right: 15px; /* stay on right */
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 5px; /* reduce gap between magnifying glass and cart */
+  }
+
+  .logo-brand-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hamburger-btn {
+    display: block;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+/* ===== Hamburger Drawer ===== */
+.hamburger-drawer {
+  position: fixed;
+  top: 0;
+  left: -260px; /* hidden off-screen by default */
+  width: 240px;
+  height: 100vh;
+  background: #ffffff;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+  transition: left 0.3s ease-in-out;
+  z-index: 2001;
+  display: flex;
+  flex-direction: column;
+  padding-top: 60px; /* space below header */
+}
+
+.hamburger-drawer.open {
+  left: 0; /* slide in */
+}
+.drawer-header {
+  position: relative;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #19268E;
+  font-family: 'Libertinus Serif Display', serif;
+}
+
+.hamburger-drawer nav {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 20px;
+}
+
+.hamburger-drawer nav a {
+  text-decoration: none;
+  color: #19268E;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.hamburger-drawer nav a:hover {
+  color: #F3B806;
+}
+
+/* Close button inside drawer */
+.hamburger-drawer .close-menu {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #19268E;
+  cursor: pointer;
+}
+
+/* Overlay when drawer is open */
+.hamburger-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 2000;
+}
+/* ===== Gender Filter in Hamburger Drawer ===== */
+.gender-filter-nav {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.gender-filter-nav a {
+  text-decoration: none;
+  color: #19268E;
+  font-size: 16px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+
+}
+
+.gender-filter-nav a:hover {
+  color: #F3B806;
+}
+
+.gender-filter-nav span {
+  color: #aaa;
+}

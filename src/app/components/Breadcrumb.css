@@ -1,0 +1,22 @@
+/* components/Breadcrumb.css */
+.breadcrumb-container {
+  background-color: #19268E; /* deep blue */
+  color: white;
+  padding: 3px 24px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  border-radius: 0px; /* optional for modern look */
+  margin: 0px 0px; /* spacing from header */
+}
+
+.breadcrumb-item {
+  margin-right: 5px;
+}
+@media (max-width: 768px) {
+  .breadcrumb-container {
+    margin: 0; /* remove side margin */
+    border-radius: 0; /* optional: no rounded corners on mobile */
+    padding: 4px 24px; /* slightly smaller padding on mobile */
+  }
+}
